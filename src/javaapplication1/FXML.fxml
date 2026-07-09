@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="800.0"
+            prefWidth="1300.0"
+            stylesheets="@fxml.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="javaapplication1.FXMLController">
+
+    <top>
+
+        <HBox spacing="20"
+              alignment="CENTER_LEFT"
+              styleClass="header">
+
+            <padding>
+                <Insets top="15" bottom="15" left="25" right="25"/>
+            </padding>
+
+            <Label text="🎓"
+                   styleClass="headerIcon"/>
+
+            <VBox spacing="2">
+
+                <Label text="Student Grade Management System"
+                       styleClass="headerTitle"/>
+
+                <Label text="JavaFX Dashboard"
+                       styleClass="headerSubtitle"/>
+
+            </VBox>
+
+        </HBox>
+
+    </top>
+
+    <left>
+
+        <VBox spacing="18"
+              prefWidth="340"
+              styleClass="sidePanel">
+
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Student Configuration"
+                   styleClass="sectionTitle"/>
+
+            <Label text="Maximum Students"/>
+
+            <TextField fx:id="txtStudentCount"
+                       promptText="Enter total students"/>
+
+            <Button fx:id="btnSet"
+                    text="Set Student Limit"
+                    onAction="#setStudentCount"
+                    maxWidth="Infinity"
+                    styleClass="primaryButton"/>
+
+            <Separator/>
+
+            <Label text="Student Name"/>
+
+            <TextField fx:id="txtName"
+                       promptText="Enter student name"/>
+
+            <Label text="Marks"/>
+
+            <TextField fx:id="txtMarks"
+                       promptText="0 - 100"/>
+
+            <HBox spacing="10">
+
+                <Button fx:id="btnAdd"
+                        text="Add"
+                        onAction="#addStudent"
+                        HBox.hgrow="ALWAYS"
+                        maxWidth="Infinity"
+                        styleClass="successButton"/>
+
+                <Button fx:id="btnRemove"
+                        text="Remove"
+                        onAction="#removeStudent"
+                        HBox.hgrow="ALWAYS"
+                        maxWidth="Infinity"
+                        styleClass="dangerButton"/>
+
+            </HBox>
+
+            <Button fx:id="btnCalculate"
+                    text="Calculate Statistics"
+                    onAction="#calculateStatistics"
+                    maxWidth="Infinity"
+                    styleClass="warningButton"/>
+
+            <Separator/>
+
+            <Label text="Search Student"
+                   styleClass="sectionTitle"/>
+
+            <TextField fx:id="txtSearch"
+                       promptText="Student Name"/>
+
+            <Button fx:id="btnSearch"
+                    text="Search"
+                    onAction="#searchStudent"
+                    maxWidth="Infinity"
+                    styleClass="infoButton"/>
+
+            <Label text="Search Result"/>
+
+            <TextArea fx:id="searchResultArea"
+                      editable="false"
+                      wrapText="true"
+                      prefHeight="170"/>
+
+        </VBox>
+
+    </left>
+
+    <center>
+
+        <VBox spacing="20"
+              styleClass="contentPanel">
+
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <GridPane hgap="18"
+                      vgap="18">
+
+                <columnConstraints>
+
+                    <ColumnConstraints percentWidth="33"/>
+
+                    <ColumnConstraints percentWidth="33"/>
+
+                    <ColumnConstraints percentWidth="34"/>
+
+                </columnConstraints>
+
+                <HBox GridPane.rowIndex="0"
+                      GridPane.columnIndex="0"
+                      styleClass="card">
+
+                    <VBox spacing="6">
+
+                        <Label text="Average"
+                               styleClass="cardTitle"/>
+
+                        <Label fx:id="lblAverage"
+                               text="0"
+                               styleClass="cardValue"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <HBox GridPane.rowIndex="0"
+                      GridPane.columnIndex="1"
+                      styleClass="card">
+
+                    <VBox spacing="6">
+
+                        <Label text="Median"
+                               styleClass="cardTitle"/>
+
+                        <Label fx:id="lblMedian"
+                               text="0"
+                               styleClass="cardValue"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <HBox GridPane.rowIndex="0"
+                      GridPane.columnIndex="2"
+                      styleClass="card">
+
+                    <VBox spacing="6">
+
+                        <Label text="Highest Marks"
+                               styleClass="cardTitle"/>
+
+                        <Label fx:id="lblHighest"
+                               text="0"
+                               styleClass="cardValue"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <HBox GridPane.rowIndex="1"
+                      GridPane.columnIndex="0"
+                      styleClass="card">
+
+                    <VBox spacing="6">
+
+                        <Label text="Lowest Marks"
+                               styleClass="cardTitle"/>
+
+                        <Label fx:id="lblLowest"
+                               text="0"
+                               styleClass="cardValue"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <HBox GridPane.rowIndex="1"
+                      GridPane.columnIndex="1"
+                      styleClass="card">
+
+                    <VBox spacing="6">
+
+                        <Label text="Pass Students"
+                               styleClass="cardTitle"/>
+
+                        <Label fx:id="lblPass"
+                               text="0"
+                               styleClass="cardValue"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <HBox GridPane.rowIndex="1"
+                      GridPane.columnIndex="2"
+                      styleClass="card">
+
+                    <VBox spacing="6">
+
+                        <Label text="Fail Students"
+                               styleClass="cardTitle"/>
+
+                        <Label fx:id="lblFail"
+                               text="0"
+                               styleClass="cardValue"/>
+
+                    </VBox>
+
+                </HBox>
+
+            </GridPane>
+                        <VBox VBox.vgrow="ALWAYS"
+                  spacing="10">
+
+                <Label text="Student Records"
+                       styleClass="sectionTitle"/>
+
+                <TableView fx:id="tableView"
+                           VBox.vgrow="ALWAYS"
+                           columnResizePolicy="CONSTRAINED_RESIZE_POLICY"
+                           prefHeight="520">
+
+                    <columns>
+
+                        <TableColumn fx:id="rankColumn"
+                                     text="Rank"
+                                     prefWidth="80"/>
+
+                        <TableColumn fx:id="nameColumn"
+                                     text="Student Name"
+                                     prefWidth="250"/>
+
+                        <TableColumn fx:id="marksColumn"
+                                     text="Marks"
+                                     prefWidth="120"/>
+
+                        <TableColumn fx:id="gradeColumn"
+                                     text="Grade"
+                                     prefWidth="120"/>
+
+                        <TableColumn fx:id="resultColumn"
+                                     text="Result"
+                                     prefWidth="150"/>
+
+                    </columns>
+
+                    <placeholder>
+
+                        <Label text="No students added yet."/>
+
+                    </placeholder>
+
+                </TableView>
+
+            </VBox>
+
+            <Separator/>
+
+            <HBox spacing="20"
+                  alignment="CENTER_LEFT"
+                  styleClass="footer">
+
+                <VBox spacing="3">
+
+                    <Label text="Student Grade Management Dashboard"
+                           styleClass="footerTitle"/>
+
+                    <Label text="Developed using JavaFX"
+                           styleClass="footerSubtitle"/>
+
+                </VBox>
+
+                <Pane HBox.hgrow="ALWAYS"/>
+
+                <Label text="Ready"
+                       styleClass="statusLabel"/>
+
+            </HBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>
