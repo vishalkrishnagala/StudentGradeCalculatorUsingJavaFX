@@ -238,7 +238,7 @@ The application validates:
 
 ## 👨‍💻 Author
 
-Developed as a JavaFX academic project to demonstrate student management using Java, JavaFX, FXML, and CSS.
+Vishal Krishna Gala
 
 ---
 
